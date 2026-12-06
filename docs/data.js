@@ -8,12 +8,15 @@ window.NANNAN_DATA = {
     "Linux & Systems Enthusiast",
     "ฅ^•ﻌ•^ฅ"
   ],
-  skills: {
-    "Cloud & Infrastructure": ["Kubernetes (AKS, EKS)", "Terraform", "Azure", "AWS", "GCP", "Helm", "Nginx", "Rancher", "Linux"],
-    "CI/CD & Dev Platforms": ["GitHub Actions", "Jenkins", "SonarQube", "Hoppscotch", "CodeAnt AI", "Docker", "n8n"],
-    "Data, Streaming & Security": ["Apache Kafka", "StreamNative / Pulsar", "Snowflake", "ClickHouse", "Cloudflare WAF", "Suricata", "TLS 1.3", "Zero Trust"],
-    "Languages & Frameworks": ["Python", "Bash", "SQL", "JavaScript", "FastAPI"]
-  },
+  skills: [
+    "Kubernetes (AKS, EKS)", "Terraform", "IaC", "Multi-Cloud Architecture", "AWS", "Azure", "GCP",
+    "Docker", "Helm", "Rancher", "Linux", "Nginx", "Networking",
+    "High Availability", "Disaster Recovery", "Platform Engineering", "Incident Management", "Observability & Telemetry",
+    "Apache Kafka", "Pulsar", "ClickHouse", "Snowflake", "PostgreSQL", "Microservices", "IoT Telemetry",
+    "Cloudflare", "Suricata", "Zero Trust", "Confidential Computing",
+    "GitHub Actions", "Jenkins", "n8n", "SonarQube",
+    "Python", "FastAPI", "Node.js", "TypeScript", "React", "Bash", "SQL", "JavaScript"
+  ],
   contacts: {
     linkedin: "https://linkedin.com/in/nannan-",
     github: "https://github.com/nanna7077",
@@ -140,7 +143,7 @@ window.NANNAN_DATA = {
       id: "14",
       name: "SpaceCat",
       category: "games",
-      summary: "Guide Space Commander Mr. Cat through vastness of space without colliding on asteroids. Pure JavaScript game for LHD 2022.",
+      summary: "Guide Space Commander Mr. Cat through vastness of space without colliding with asteroids. Pure JavaScript game for LHD 2022.",
       stack: ["JavaScript", "Game", "LHD 2022"],
       live: "https://nanna7077.github.io/LHDBuild22/SpaceCat/",
       liveLabel: "Play Now",

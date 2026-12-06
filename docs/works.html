@@ -77,8 +77,8 @@
             </div>
           </div>
           <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-            ${p.live ? `<a href="${p.live}" target="_blank" class="btn-cyber" style="padding:0.55rem 0.9rem; font-size:0.75rem; flex:1; justify-content:center;">${p.liveLabel || "Launch"} &nearr;</a>` : ""}
-            ${p.github ? `<a href="${p.github}" target="_blank" class="btn-cyber ghost" style="padding:0.55rem 0.9rem; font-size:0.75rem; flex:1; justify-content:center;">GitHub</a>` : ""}
+            ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="btn-cyber" style="padding:0.55rem 0.9rem; font-size:0.75rem; flex:1; justify-content:center;">${p.liveLabel || "Launch"} &nearr;</a>` : ""}
+            ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn-cyber ghost" style="padding:0.55rem 0.9rem; font-size:0.75rem; flex:1; justify-content:center;">GitHub</a>` : ""}
           </div>
         </article>
       `).join("");
