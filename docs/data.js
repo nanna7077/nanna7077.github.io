@@ -36,17 +36,25 @@ window.NANNAN_DATA = {
     },
     {
       id: "02",
-      name: "Tasker",
-      category: "web",
+      name: "Echo",
+      category: "mobile",
       featured: true,
-      summary: "Simple task management app with extra productivity features and clean workflow.",
-      stack: ["Web", "Fullstack"],
-      live: "https://tasker.nannan.in",
-      liveLabel: "Try Tasker",
-      github: "https://github.com/nanna7077/tasker"
+      summary: "An end-to-end encrypted, peer-to-peer voice and shared-music companion for Android.",
+      stack: ["Android", "P2P", "E2EE", "Voice"],
+      github: "https://github.com/nanna7077/echo"
     },
     {
       id: "03",
+      name: "Luna",
+      category: "web",
+      summary: "Yet another code editor that runs in your browser. Powered by Microsoft's Monaco with syntax highlighting and auto-save.",
+      stack: ["Monaco", "Web", "Editor"],
+      live: "https://bit.ly/lunaEditor",
+      liveLabel: "Try Luna",
+      github: "https://github.com/nanna7077/Luna"
+    },
+    {
+      id: "04",
       name: "Draw",
       category: "web",
       featured: true,
@@ -55,16 +63,6 @@ window.NANNAN_DATA = {
       live: "https://draw.nannan.in",
       liveLabel: "Try Draw",
       github: "https://github.com/nanna7077/draw"
-    },
-    {
-      id: "04",
-      name: "Luna",
-      category: "web",
-      summary: "Yet another code editor that runs in your browser. Powered by Microsoft's Monaco with syntax highlighting and auto-save.",
-      stack: ["Monaco", "Web", "Editor"],
-      live: "https://bit.ly/lunaEditor",
-      liveLabel: "Try Luna",
-      github: "https://github.com/nanna7077/Luna"
     },
     {
       id: "05",
@@ -141,21 +139,13 @@ window.NANNAN_DATA = {
     },
     {
       id: "14",
-      name: "SpaceCat",
-      category: "games",
-      summary: "Guide Space Commander Mr. Cat through vastness of space without colliding with asteroids. Pure JavaScript game for LHD 2022.",
-      stack: ["JavaScript", "Game", "LHD 2022"],
-      live: "https://nanna7077.github.io/LHDBuild22/SpaceCat/",
-      liveLabel: "Play Now",
-      github: "https://github.com/nanna7077/LHDBuild22/tree/main/SpaceCat"
-    },
-    {
-      id: "15",
-      name: "Echo",
-      category: "mobile",
-      summary: "An end-to-end encrypted, peer-to-peer voice and shared-music companion for Android.",
-      stack: ["Android", "P2P", "E2EE", "Voice"],
-      github: "https://github.com/nanna7077/echo"
+      name: "Tasker",
+      category: "web",
+      summary: "Simple task management app with extra productivity features and clean workflow.",
+      stack: ["Web", "Fullstack"],
+      live: "https://tasker.nannan.in",
+      liveLabel: "Try Tasker",
+      github: "https://github.com/nanna7077/tasker"
     }
   ]
 };
