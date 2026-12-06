@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECTS // NANNAN A</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-tl"></div>
+  <div class="ambient-glow glow-br"></div>
+
+  <header class="hud-nav">
+    <div class="hud-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">NANNAN // A</span>
+        <span class="brand-meta">SRE &bull; CLOUD &bull; PLATFORM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">01_Home</a>
+        <a href="works.html" class="nav-link active">02_Projects</a>
+        <a href="resume.html" class="nav-link">03_Resume</a>
+        <a href="contact.html" class="nav-link">04_Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="glitch-title" style="font-size:clamp(2rem,4vw,3.2rem);">MY <span>PROJECTS</span></h1>
+
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-btn active" data-cat="all">ALL (14)</button>
+        <button class="filter-btn" data-cat="web">WEB</button>
+        <button class="filter-btn" data-cat="linux">LINUX / GTK</button>
+        <button class="filter-btn" data-cat="bots">BOTS</button>
+        <button class="filter-btn" data-cat="games">GAMES</button>
+      </div>
+      <input type="text" id="search-input" class="search-input" placeholder="Search projects..." />
+    </div>
+
+    <div class="works-grid" id="works-grid"></div>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    const grid = document.getElementById("works-grid");
+    const searchInput = document.getElementById("search-input");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    let currentCat = "all";
+
+    function renderProjects() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = window.NANNAN_DATA.projects.filter(p => {
+        const matchCat = currentCat === "all" || p.category === currentCat;
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.stack.some(s => s.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="cyber-card" style="grid-column:1/-1; text-align:center; color:var(--muted);">No projects matched your search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="cyber-card project-card">
+          <div>
+            <div class="card-tag">
+              <span>#${p.id}</span>
+              <span>${p.category.toUpperCase()}</span>
+            </div>
+            <h2 class="project-title">${p.name}</h2>
+            <p class="project-desc">${p.summary}</p>
+            <div class="chip-list" style="margin-bottom:1.25rem;">
+              ${p.stack.map(s => `<span class="chip">${s}</span>`).join("")}
+            </div>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            ${p.live ? `<a href="${p.live}" target="_blank" class="btn-cyber" style="padding:0.55rem 0.9rem; font-size:0.75rem; flex:1; justify-content:center;">${p.liveLabel || "Launch"} &nearr;</a>` : ""}
+            ${p.github ? `<a href="${p.github}" target="_blank" class="btn-cyber ghost" style="padding:0.55rem 0.9rem; font-size:0.75rem; flex:1; justify-content:center;">GitHub</a>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderProjects();
+      });
+    });
+
+    searchInput.addEventListener("input", renderProjects);
+    renderProjects();
+  </script>
+</body>
+</html>

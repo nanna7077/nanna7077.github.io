@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONTACT // NANNAN A</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-tl"></div>
+  <div class="ambient-glow glow-br"></div>
+
+  <header class="hud-nav">
+    <div class="hud-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">NANNAN // A</span>
+        <span class="brand-meta">SRE &bull; CLOUD &bull; PLATFORM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">01_Home</a>
+        <a href="works.html" class="nav-link">02_Projects</a>
+        <a href="resume.html" class="nav-link">03_Resume</a>
+        <a href="contact.html" class="nav-link active">04_Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="glitch-title" style="font-size:clamp(2rem,4vw,3.2rem);">SEND <span>MESSAGE</span></h1>
+
+    <div class="hero-grid" style="margin-top:1.5rem;">
+      <div class="cyber-card">
+        <div class="card-tag"><span>MESSAGE FORM</span></div>
+        <form class="cyber-form" id="uplink-form">
+          <input type="text" class="cyber-input" id="f-name" placeholder="Name" required />
+          <input type="email" class="cyber-input" id="f-email" placeholder="Email" required />
+          <input type="text" class="cyber-input" id="f-subject" placeholder="Subject" required />
+          <textarea class="cyber-textarea" id="f-message" rows="5" placeholder="Message" required></textarea>
+          <button type="submit" class="btn-cyber" style="justify-content:center;">Send Message &rarr;</button>
+          <div id="form-status" style="font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--pink-soft);"></div>
+        </form>
+      </div>
+
+      <div class="cyber-card" style="display:flex; flex-direction:column; gap:1.25rem;">
+        <div class="card-tag"><span>DIRECT CHANNELS</span></div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted);">EMAIL</div>
+          <a href="mailto:nanna7077@gmail.com" style="font-size:1.15rem; color:var(--pink-soft); text-decoration:none; font-weight:700;">nanna7077@gmail.com</a>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted);">DOMAIN EMAIL</div>
+          <a href="mailto:hello@nannan.in" style="font-size:1.15rem; color:var(--pink-soft); text-decoration:none; font-weight:700;">hello@nannan.in</a>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted);">PHONE</div>
+          <a href="tel:+919445168005" style="font-size:1.15rem; color:var(--pink-soft); text-decoration:none; font-weight:700;">+91-9445168005</a>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted);">PROFILES</div>
+          <div class="btn-row" style="margin-top:0.5rem;">
+            <a href="https://github.com/nanna7077" target="_blank" class="btn-cyber ghost" style="padding:0.5rem 0.9rem; font-size:0.75rem;">GitHub</a>
+            <a href="https://linkedin.com/in/nannan-" target="_blank" class="btn-cyber ghost" style="padding:0.5rem 0.9rem; font-size:0.75rem;">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("uplink-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("f-name").value;
+      const email = document.getElementById("f-email").value;
+      const subject = document.getElementById("f-subject").value;
+      const message = document.getElementById("f-message").value;
+      const status = document.getElementById("form-status");
+      status.textContent = "> Opening mail client for " + name + " (" + email + ")";
+      window.location.href = `mailto:nanna7077@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("From: " + name + " (" + email + ")\n\n" + message)}`;
+    });
+  </script>
+</body>
+</html>

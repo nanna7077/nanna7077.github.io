@@ -1,25 +1,142 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nannan's Portfolio</title>
-  <script type="module" crossorigin src="/assets/index-GFaIIFK5.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-xmg_4BDW.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NANNAN // A — SITE RELIABILITY ENGINEER</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-    <div id="root"></div>
+  <div class="ambient-glow glow-tl"></div>
+  <div class="ambient-glow glow-br"></div>
+
+  <header class="hud-nav">
+    <div class="hud-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">NANNAN // A</span>
+        <span class="brand-meta">SRE &bull; CLOUD &bull; PLATFORM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">01_Home</a>
+        <a href="works.html" class="nav-link">02_Projects</a>
+        <a href="resume.html" class="nav-link">03_Resume</a>
+        <a href="contact.html" class="nav-link">04_Contact</a>
+      </nav>
+    </div>
+    <div class="telemetry-strip">
+      <span><span class="pulse-dot"></span>SITE RELIABILITY ENGINEER @ MOTORQ</span>
+      <span id="clock-display">LOCAL_TIME: --:--:--</span>
+      <span>CHENNAI, IN // @nanna7077 // ฅ^•ﻌ•^ฅ</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-grid">
+      <div class="cyber-card">
+        <h1 class="glitch-title">NANNAN <span>A</span></h1>
+        <div class="role-rotator" id="role-rotator">&gt; Site Reliability Engineer_</div>
+        <p class="hero-desc">
+          Site Reliability Engineer at <strong>Motorq</strong> working across multi-cloud infrastructure
+          (Kubernetes, Terraform, AWS/Azure/GCP), telemetry pipelines, and zero-downtime platform upgrades.
+          Obsessed with learning new systems and building better ones.
+        </p>
+        <div class="btn-row">
+          <a href="resume.html" class="btn-cyber">View Resume &rarr;</a>
+          <a href="works.html" class="btn-cyber ghost">Explore Projects</a>
+          <a href="contact.html" class="btn-cyber ghost">Contact</a>
+        </div>
+      </div>
+
+      <div class="cyber-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="card-tag">
+            <span>CONNECT</span>
+            <span id="cat-toggle" style="cursor:pointer; color:var(--pink);">ฅ^•ﻌ•^ฅ</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.9rem; margin-top:0.5rem; font-family:'JetBrains Mono',monospace; font-size:0.9rem;">
+            <a href="https://github.com/nanna7077" target="_blank" style="color:var(--pink-soft); text-decoration:none;">github.com/nanna7077 &nearr;</a>
+            <a href="https://linkedin.com/in/nannan-" target="_blank" style="color:var(--pink-soft); text-decoration:none;">linkedin.com/in/nannan- &nearr;</a>
+            <a href="mailto:nanna7077@gmail.com" style="color:var(--pink-soft); text-decoration:none;">nanna7077@gmail.com</a>
+            <a href="mailto:hello@nannan.in" style="color:var(--pink-soft); text-decoration:none;">hello@nannan.in</a>
+            <a href="tel:+919445168005" style="color:var(--pink-soft); text-decoration:none;">+91-9445168005</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bento-grid">
+      <div class="cyber-card">
+        <div class="card-tag"><span>CLOUD &amp; INFRASTRUCTURE</span></div>
+        <h2 class="project-title">Cloud &amp; Infra</h2>
+        <div class="chip-list">
+          <span class="chip">Kubernetes (AKS, EKS)</span>
+          <span class="chip">Terraform</span>
+          <span class="chip">Azure</span>
+          <span class="chip">AWS</span>
+          <span class="chip">GCP</span>
+          <span class="chip">Helm</span>
+          <span class="chip">Nginx</span>
+          <span class="chip">Rancher</span>
+          <span class="chip">Linux</span>
+        </div>
+      </div>
+
+      <div class="cyber-card">
+        <div class="card-tag"><span>DATA, STREAMING &amp; SECURITY</span></div>
+        <h2 class="project-title">Streaming &amp; Security</h2>
+        <div class="chip-list">
+          <span class="chip">Apache Kafka</span>
+          <span class="chip">StreamNative / Pulsar</span>
+          <span class="chip">Snowflake</span>
+          <span class="chip">ClickHouse</span>
+          <span class="chip">Cloudflare WAF</span>
+          <span class="chip">Suricata</span>
+          <span class="chip">TLS 1.3</span>
+          <span class="chip">Zero Trust</span>
+        </div>
+      </div>
+
+      <div class="cyber-card">
+        <div class="card-tag"><span>PLATFORMS &amp; LANGUAGES</span></div>
+        <h2 class="project-title">CI/CD &amp; Code</h2>
+        <div class="chip-list">
+          <span class="chip">GitHub Actions</span>
+          <span class="chip">Jenkins</span>
+          <span class="chip">SonarQube</span>
+          <span class="chip">Hoppscotch</span>
+          <span class="chip">CodeAnt AI</span>
+          <span class="chip">Docker</span>
+          <span class="chip">n8n</span>
+          <span class="chip">Python</span>
+          <span class="chip">Bash</span>
+          <span class="chip">SQL</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">FastAPI</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    const roles = window.NANNAN_DATA.roles;
+    let roleIdx = 0;
+    const roleEl = document.getElementById("role-rotator");
+    setInterval(() => {
+      roleIdx = (roleIdx + 1) % roles.length;
+      roleEl.textContent = "> " + roles[roleIdx] + "_";
+    }, 2200);
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock-display").textContent = "LOCAL_TIME: " + now.toTimeString().split(" ")[0];
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    document.getElementById("cat-toggle").addEventListener("click", () => {
+      roleEl.textContent = "> ฅ^•ﻌ•^ฅ_";
+    });
+  </script>
 </body>
-
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "m014q1o7wk");
-</script>
-
 </html>
