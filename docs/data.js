@@ -145,6 +145,14 @@ window.NANNAN_DATA = {
       live: "https://nanna7077.github.io/LHDBuild22/SpaceCat/",
       liveLabel: "Play Now",
       github: "https://github.com/nanna7077/LHDBuild22/tree/main/SpaceCat"
+    },
+    {
+      id: "15",
+      name: "Echo",
+      category: "mobile",
+      summary: "An end-to-end encrypted, peer-to-peer voice and shared-music companion for Android.",
+      stack: ["Android", "P2P", "E2EE", "Voice"],
+      github: "https://github.com/nanna7077/echo"
     }
   ]
 };
