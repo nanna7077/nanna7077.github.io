@@ -112,6 +112,10 @@
         </div>
       </div>
     </section>
+
+    <section style="margin-top:1.5rem;">
+      <canvas id="pixel-cat-canvas" style="display:block; width:100%; height:220px; cursor:pointer; background:transparent;"></canvas>
+    </section>
   </main>
 
   <script src="data.js"></script>
@@ -133,7 +137,9 @@
 
     document.getElementById("cat-toggle").addEventListener("click", () => {
       roleEl.textContent = "> ฅ^•ﻌ•^ฅ_";
+      if (window.triggerCatJump) window.triggerCatJump();
     });
   </script>
+  <script src="cat.js"></script>
 </body>
 </html>
