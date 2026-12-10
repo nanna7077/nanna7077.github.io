@@ -168,7 +168,9 @@
   let catX = -180;
   let dir = 1;
   let targetX = null;
-  let tick = 0;
+  let lastTime = 0;
+  let frameTimer = 0;
+  let trailTimer = 0;
   let frameIdx = 0;
   let jumpY = 0;
   let jumpVy = 0;
@@ -200,15 +202,18 @@
   });
 
   window.triggerCatJump = function () {
-    if (jumpY === 0) jumpVy = -6.8;
-    meowTimer = 70;
+    if (jumpY === 0) jumpVy = -380;
+    meowTimer = 1.15;
   };
 
   canvas.addEventListener("click", window.triggerCatJump);
 
-  function loop() {
+  function loop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+    lastTime = timestamp;
+
     ctx.clearRect(0, 0, width, height);
-    tick++;
 
     const fontSize = width < 420 ? 9 : width < 560 ? 10.5 : 12;
     const lineH = Math.round(fontSize * 1.1);
@@ -224,10 +229,10 @@
       const dx = desiredX - catX;
       if (Math.abs(dx) > 6) {
         dir = dx > 0 ? 1 : -1;
-        catX += dir * Math.min(4.2, Math.abs(dx) * 0.08);
+        catX += dir * Math.min(180, Math.abs(dx) * 3.5) * dt;
       }
     } else {
-      catX += dir * 2.8;
+      catX += dir * 135 * dt;
       if (catX > maxX) {
         catX = maxX;
         dir = -1;
@@ -239,20 +244,24 @@
     }
 
     if (jumpY < 0 || jumpVy < 0) {
-      jumpY += jumpVy;
-      jumpVy += 0.42;
+      jumpY += jumpVy * dt;
+      jumpVy += 1400 * dt;
       if (jumpY >= 0) {
         jumpY = 0;
         jumpVy = 0;
       }
     }
 
-    if (tick % 5 === 0) {
+    frameTimer += dt;
+    if (frameTimer >= 0.09) {
+      frameTimer -= 0.09;
       frameIdx = (frameIdx + 1) % FRAMES.length;
     }
 
     // Spawn ASCII dust trail behind hind paws
-    if (tick % 4 === 0) {
+    trailTimer += dt;
+    if (trailTimer >= 0.07) {
+      trailTimer -= 0.07;
       trail.push({
         x: dir === 1 ? catX + 24 : catX + catW - 24,
         y: height - 14 + jumpY - Math.random() * 14,
@@ -263,8 +272,8 @@
 
     for (let i = trail.length - 1; i >= 0; i--) {
       const t = trail[i];
-      t.life -= 0.04;
-      t.y -= 0.3;
+      t.life -= 2.4 * dt;
+      t.y -= 18 * dt;
       if (t.life <= 0) {
         trail.splice(i, 1);
         continue;
@@ -285,7 +294,7 @@
     ctx.restore();
 
     if (meowTimer > 0) {
-      meowTimer--;
+      meowTimer = Math.max(0, meowTimer - dt);
       ctx.fillStyle = COLORS.highlight;
       const meowX = dir === 1 ? catX + catW * 0.55 : catX + catW * 0.08;
       ctx.fillText("meow! ฅ^•ﻌ•^ฅ", Math.round(meowX), startY - 6);
@@ -294,5 +303,5 @@
     requestAnimationFrame(loop);
   }
 
-  loop();
+  requestAnimationFrame(loop);
 })();
